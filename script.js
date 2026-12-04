@@ -161,7 +161,7 @@ function renderProjects() {
           <span class="project-highlight">${escapeHTML(p.highlight || "")}</span>
           ${
             p.github
-              ? `<a class="project-link" href="${p.github}" target="_blank" rel="noopener">view repo →</a>`
+              ? `<a class="project-link" href="${p.github}" target="_blank" rel="noopener">${p.github.includes("figma.com") ? "view in Figma ↗" : "view repo →"}</a>`
               : ""
           }
         </div>
@@ -174,18 +174,20 @@ function renderProjects() {
 let activeFreelanceFilter = "All";
 
 function renderFreelanceFilters() {
-  const categories = ["All", ...new Set(freelanceProjects.map((project) => project.category))];
+  const tags = ["All", ...new Set(freelanceProjects.flatMap((project) => project.tags))];
   const bar = document.getElementById("freelanceFilters");
 
-  bar.innerHTML = categories
-    .map((category) =>
-      `<button class="filter-btn ${category === activeFreelanceFilter ? "active" : ""}" data-category="${escapeHTML(category)}">${escapeHTML(category)}</button>`
+  bar.innerHTML = tags
+    .map((tag) =>
+      '<button class="filter-btn ' +
+      (tag === activeFreelanceFilter ? "active" : "") +
+      '" data-tag="' + escapeHTML(tag) + '">' + escapeHTML(tag) + "</button>"
     )
     .join("");
 
   bar.querySelectorAll(".filter-btn").forEach((button) => {
     button.addEventListener("click", () => {
-      activeFreelanceFilter = button.dataset.category;
+      activeFreelanceFilter = button.dataset.tag;
       renderFreelanceFilters();
       renderFreelanceProjects();
     });
@@ -199,41 +201,32 @@ function renderFreelanceProjects() {
 
   const visibleProjects = activeFreelanceFilter === "All"
     ? freelanceProjects
-    : freelanceProjects.filter((project) => project.category === activeFreelanceFilter);
+    : freelanceProjects.filter((project) => project.tags.includes(activeFreelanceFilter));
 
-  grid.innerHTML = visibleProjects
-    .map((p) => `
-      <article class="project-card freelance-card">
-        <div class="project-top">
-          <h3 class="project-title">${escapeHTML(p.title)}</h3>
-        </div>
-        <div class="project-tags">
-          <span class="tag">${escapeHTML(p.category)}</span>
-          ${p.tags.map((tag) => `<span class="tag">${escapeHTML(tag)}</span>`).join("")}
-        </div>
-        <div class="freelance-details">
-          <div class="freelance-detail">
-            <span class="freelance-detail-label">Client brief</span>
-            <p>${escapeHTML(p.clientNeed)}</p>
-          </div>
-          <div class="freelance-detail">
-            <span class="freelance-detail-label">What I delivered</span>
-            <p>${escapeHTML(p.delivered)}</p>
-          </div>
-        </div>
-        <div class="project-stack">
-          ${p.stack.map((item) => `<span>${escapeHTML(item)}</span>`).join("")}
-        </div>
-        <div class="project-footer">
-          <span class="project-highlight">${escapeHTML(p.highlight || "Client project")}</span>
-          ${
-            p.github
-              ? `<a class="project-link" href="${escapeHTML(p.github)}" target="_blank" rel="noopener">${escapeHTML(p.linkLabel || "view project →")}</a>`
-              : `<span class="project-link" style="opacity:.4">private</span>`
-          }
-        </div>
-      </article>`)
-    .join("");
+  grid.innerHTML = visibleProjects.map((project) => {
+    const tags = project.tags
+      .map((tag) => '<span class="tag">' + escapeHTML(tag) + "</span>")
+      .join("");
+    const stack = project.stack
+      .map((item) => "<span>" + escapeHTML(item) + "</span>")
+      .join("");
+    const link = project.github
+      ? '<a class="project-link" href="' + escapeHTML(project.github) +
+        '" target="_blank" rel="noopener">' +
+        (project.github.includes("figma.com") ? "view in Figma ↗" : "view repo →") +
+        "</a>"
+      : "";
+
+    return '<article class="project-card freelance-card">' +
+      '<div class="project-top"><h3 class="project-title">' +
+      escapeHTML(project.title) + "</h3></div>" +
+      '<div class="project-tags">' + tags + "</div>" +
+      '<p class="project-desc">' + escapeHTML(project.description) + "</p>" +
+      '<div class="project-stack">' + stack + "</div>" +
+      '<div class="project-footer"><span class="project-highlight">' +
+      escapeHTML(project.highlight || "") + "</span>" + link + "</div>" +
+      "</article>";
+  }).join("");
 }
 
 /* ---------------- CERTIFICATES ---------------- */
