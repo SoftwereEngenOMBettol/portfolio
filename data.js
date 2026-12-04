@@ -96,15 +96,6 @@ const projects = [
     github: "https://github.com/SoftwereEngenOMBettol/utas-ibra-assistant",
   },
   {
-    title: "Stock Price Predictor",
-    tags: ["AI/ML"],
-    stack: ["Python", "Machine Learning"],
-    description:
-      "A machine-learning powered web application that predicts stock prices from historical market data.",
-    highlight: "",
-    github: "",
-  },
-  {
     title: "Sales Forecasting App",
     tags: ["AI/ML"],
     stack: ["Python"],
@@ -112,14 +103,6 @@ const projects = [
       "Helps businesses predict future revenue and optimize sales strategy from historical sales data.",
     highlight: "",
     github: "https://github.com/SoftwereEngenOMBettol/portfolio/tree/main/assets/freelance/store-sales-forecasting",
-  },
-  {
-    title: "Health Risk Assessor",
-    tags: ["AI/ML"],
-    stack: ["Python"],
-    description: "A tool that evaluates health risk factors from user input data.",
-    highlight: "",
-    github: "",
   },
   {
     title: "Weather Predictor",
